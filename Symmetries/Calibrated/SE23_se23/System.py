@@ -1,5 +1,5 @@
 import numpy as np
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pylie import SE23, SO3
 
 # gravity
@@ -10,7 +10,7 @@ G[2, 3:4] = -9.81
 @dataclass
 class State:
     T: SE23 = SE23.identity()  # (R, v, p)
-    b: np.ndarray = np.zeros((9, 1))  # [b_w; b_a; b_mu]
+    b: np.ndarray = field(default_factory=lambda: np.zeros((9, 1)))  # [b_w; b_a; b_mu]
 
     # def inv(self) -> 'State':
     #     return State(self.T.inv(), -self.b)
@@ -33,10 +33,10 @@ def stateFromData(d) -> "State":
 
 @dataclass  # Dataclass for velocity group
 class InputSpace:
-    w: np.ndarray = np.zeros((3, 3))
-    a: np.ndarray = np.zeros((3, 1))
-    mu: np.ndarray = np.zeros((3, 1))
-    tau: np.ndarray = np.zeros((9, 1))
+    w: np.ndarray = field(default_factory=lambda: np.zeros((3, 3)))
+    a: np.ndarray = field(default_factory=lambda: np.zeros((3, 1)))
+    mu: np.ndarray = field(default_factory=lambda: np.zeros((3, 1)))
+    tau: np.ndarray = field(default_factory=lambda: np.zeros((9, 1)))
 
     @staticmethod
     def random():

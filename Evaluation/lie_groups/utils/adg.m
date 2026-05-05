@@ -1,21 +1,21 @@
-function [ad] = adg(U)
+function [Ad] = AdG(T)
 
-    % adjoint matrix
-    
-    if isequal(size(U), [3,3])
-        ad = U(1:3,1:3);
-    elseif isequal(size(U), [4,4])
-        W = U(1:3,1:3);
-        v = U(1:3,4);
-        ad = [W zeros(3); wedge(v)*W W];
-    elseif isequal(size(U), [5,5])
-        W = U(1:3,1:3);
-        v = U(1:3,4);
-        a = U(1:3,5);
-        ad = [W zeros(3) zeros(3); wedge(v)*W W zeros(3); wedge(a)*W zeros(3) W];
+    % Adjoint matrix
+
+    if isequal(size(T), [3,3])
+        Ad = T(1:3,1:3);
+    elseif isequal(size(T), [4,4])
+        R = T(1:3,1:3);
+        x = T(1:3,4);   
+        Ad = [R zeros(3); wedge(x)*R R];
+    elseif isequal(size(T), [5,5])
+        R = T(1:3,1:3);
+        x = T(1:3,4);
+        y = T(1:3,5);
+        Ad = [R zeros(3) zeros(3); wedge(x)*R R zeros(3); wedge(y)*R zeros(3) R];
     else
-        warning('Unimplemented adjoint matrix for the given matrix size.')
+        warning('Unimplemented Adjoint for the given matrix size.')
     end
-
+    
 end
 

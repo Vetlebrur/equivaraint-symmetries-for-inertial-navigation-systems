@@ -1,5 +1,5 @@
 from Symmetries.Calibrated.SE23_se23.System import *
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pylie import SE23, SO3
 from Utils.matrix_math import *
 
@@ -12,7 +12,7 @@ fake_exponential = False
 @dataclass  # Dataclass for symmetry group SE2(3) xx se2(3)
 class SymGroup:
     B: SE23 = SE23.identity()
-    beta: np.ndarray = np.zeros((5, 5))
+    beta: np.ndarray = field(default_factory=lambda: np.zeros((5, 5)))
 
     def __mul__(self, other) -> 'SymGroup':  # Define group multiplication
         assert (isinstance(other, SymGroup))
